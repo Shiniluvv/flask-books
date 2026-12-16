@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека книг</title>
+</head>
+<body>
+    <h1>Список книг</h1>
+
+    <form method="GET" action="{{ url_for('index') }}">
+        <input type="text" name="search" placeholder="Поиск по названию..." value="{{ search_query }}">
+        <button type="submit">Найти</button>
+        <a href="{{ url_for('index') }}">Сбросить</a>
+    </form>
+
+    <br>
+    <a href="{{ url_for('add_book') }}"><b>+ Добавить книгу</b></a>
+    <hr>
+
+    {% if books %}
+        <ul>
+            {% for book in books %}
+                <li>
+                    <b>{{ book.title }}</b> — {{ book.author }}
+                    
+                    <a href="{{ url_for('edit_book', book_id=book.id) }}">[Редактировать]</a>
+                    
+                    <form method="POST" action="{{ url_for('delete_book', book_id=book.id) }}" style="display:inline;">
+                        <button type="submit">Удалить</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Книги не найдены.</p>
+    {% endif %}
+</body>
+</html>
